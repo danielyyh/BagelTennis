@@ -163,12 +163,19 @@
 
   #sparrers { padding: 188px 60px 100px; background: var(--cream); text-align: center; }
 
+  .sparrers-intro {
+    max-width: 640px; margin: 0 auto 20px;
+    font-size: 16px; line-height: 1.8;
+    color: #5a6b5e; font-weight: 300;
+  }
+
   .sparrers-grid {
-    display: flex; justify-content: center; margin-top: 60px;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px; margin-top: 60px; text-align: left;
   }
 
   .sparrer-card {
-    width: 560px; background: var(--white); overflow: hidden;
+    background: var(--white); overflow: hidden;
     box-shadow: 0 4px 24px rgba(26,71,49,0.08);
     transition: transform 0.3s, box-shadow 0.3s;
     animation: fadeUp 1s 0.2s ease both;
@@ -179,14 +186,14 @@
     box-shadow: 0 20px 60px rgba(26,71,49,0.15);
   }
 
-  .sparrer-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .sparrer-photo { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
 
-  .sparrer-caption { padding: 28px 32px; background: var(--green); text-align: center; }
+  .sparrer-caption { padding: 22px 24px; background: var(--green); text-align: center; }
 
   .sparrer-caption p {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 18px; font-style: italic;
-    color: rgba(248,247,242,0.75);
+    font-size: 19px; font-weight: 600;
+    color: var(--cream);
     letter-spacing: 0.5px; line-height: 1.5;
   }
 
@@ -265,10 +272,14 @@
     .nav-hamburger { display: flex; }
     .page-header { padding: 120px 24px 60px; }
     #sparrers { padding: 168px 24px 80px; }
-    .sparrer-card { width: 100%; max-width: 560px; }
+    .sparrers-grid { grid-template-columns: repeat(2, 1fr); }
     footer { grid-template-columns: 1fr 1fr; padding: 48px 24px; }
     footer .footer-logo { grid-column: 1 / -1; }
     .footer-bottom { flex-direction: column; gap: 16px; padding: 20px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .sparrers-grid { grid-template-columns: 1fr; }
   }
 
   /* CROSS-PAGE TRANSITIONS */
@@ -354,11 +365,48 @@
 <section id="sparrers" class="reveal-group">
   <span class="section-label" style="animation: fadeUp 1s ease both;">The Team</span>
   <h2 class="section-title" style="animation: fadeUp 1s 0.15s ease both;">Our <em>sparrers</em></h2>
+  <p class="sparrers-intro" style="animation: fadeUp 1s 0.15s ease both;">Our pool of 40+ sparrers consist of professional, competitive tennis players dedicated to helping you develop your game.</p>
   <div class="sparrers-grid">
     <div class="sparrer-card">
-      <img src="images/daniel justin.jpeg" alt="Sparrer" class="sparrer-photo">
+      <img src="images/Sparrers/daniel justin (cover).jpeg" alt="Daniel Justin" class="sparrer-photo">
       <div class="sparrer-caption">
-        <p>Stay tuned for our sparrer profiles.</p>
+        <p>Daniel Justin</p>
+      </div>
+    </div>
+    <div class="sparrer-card">
+      <img src="images/Sparrers/Claire Sia.png" alt="Claire Sia" class="sparrer-photo">
+      <div class="sparrer-caption">
+        <p>Claire Sia</p>
+      </div>
+    </div>
+    <div class="sparrer-card">
+      <img src="images/Sparrers/Ethan Tong.png" alt="Ethan Tong" class="sparrer-photo">
+      <div class="sparrer-caption">
+        <p>Ethan Tong</p>
+      </div>
+    </div>
+    <div class="sparrer-card">
+      <img src="images/Sparrers/James.png" alt="James Tan" class="sparrer-photo">
+      <div class="sparrer-caption">
+        <p>James Tan</p>
+      </div>
+    </div>
+    <div class="sparrer-card">
+      <img src="images/Sparrers/Juan.png" alt="Juan David" class="sparrer-photo">
+      <div class="sparrer-caption">
+        <p>Juan David</p>
+      </div>
+    </div>
+    <div class="sparrer-card">
+      <img src="images/Sparrers/Luke.png" alt="Luke Eng" class="sparrer-photo">
+      <div class="sparrer-caption">
+        <p>Luke Eng</p>
+      </div>
+    </div>
+    <div class="sparrer-card">
+      <img src="images/Sparrers/Sasha.png" alt="Sasha" class="sparrer-photo">
+      <div class="sparrer-caption">
+        <p>Sasha</p>
       </div>
     </div>
   </div>
