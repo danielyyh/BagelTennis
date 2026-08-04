@@ -317,21 +317,17 @@
   /* GALLERY */
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
   }
 
   .gallery-img {
     width: 100%;
-    height: 480px;
+    height: 420px;
     min-height: 0;
     min-width: 0;
     object-fit: cover;
     display: block;
-  }
-
-  @media (max-width: 900px) {
-    .gallery-grid { grid-template-columns: 1fr 1fr; }
-    .gallery-img { height: 240px; }
   }
 
   @media (max-width: 500px) {
