@@ -242,7 +242,7 @@
   section { padding: 100px 60px; }
 
   .section-label {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 4px;
     text-transform: uppercase;
@@ -312,6 +312,24 @@
     line-height: 1.7;
     color: rgba(245,240,232,0.6);
     font-weight: 300;
+  }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-img { height: 320px; }
   }
 
   /* WHO */
@@ -1111,7 +1129,7 @@
   <div class="hero-court"></div>
   <div class="hero-content">
     <img src="images/logos/logo alt clear.png" alt="Bagel Tennis" class="hero-logo">
-    <h1 class="hero-tagline">Bespoke Tennis Sparring Services,<br><em>Tailor-made For You.</em></h1>
+    <h1 class="hero-tagline">Tennis Sparring Services,<br><em>Tailor-made For You.</em></h1>
     <div class="hero-ctas">
       <a href="https://docs.google.com/forms/d/e/1FAIpQLScDV7WxoI3ymPCp6OVnysbzIAvjJeQTz5_inaciEMywBbMXFQ/viewform?usp=dialog" target="_blank" rel="noopener" class="btn-primary">Sign Up Now</a>
       <a href="/philosophy" class="btn-outline">Learn More</a>
@@ -1172,6 +1190,12 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-grid reveal-group" style="padding: 0;">
+  <img src="images/hitting.JPG" alt="Sparring session at Bagel Tennis" class="gallery-img">
+  <img src="images/hitting 2.JPG" alt="Sparring session at Bagel Tennis" class="gallery-img">
 </section>
 
 <!-- FOOTER -->
