@@ -915,6 +915,41 @@
     .fees-grid-3 { grid-template-columns: 1fr; }
   }
 
+  /* PRICING COURT BACKDROP */
+  .fees-grid-3-wrap {
+    position: relative;
+    margin-top: 60px;
+    padding: 56px 40px;
+  }
+
+  .fees-grid-3-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(248,247,242,0.87), rgba(248,247,242,0.87)), url('images/tennis court.JPG');
+    background-size: cover;
+    background-position: center 60%;
+  }
+
+  .fees-grid-3-wrap .fees-grid-3 {
+    position: relative;
+    margin-top: 0;
+  }
+
+  #pricing .fee-card {
+    background: rgba(253,250,245,0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  #pricing .fee-card.featured {
+    background: rgba(26,71,49,0.86);
+  }
+
+  @media (max-width: 600px) {
+    .fees-grid-3-wrap { padding: 32px 20px; }
+  }
+
   .nav-hamburger {
     flex-direction: column;
     justify-content: center;
@@ -1181,6 +1216,7 @@
     <span class="section-label" style="animation: fadeUp 1s ease both;">Pricing</span>
     <h2 class="section-title" style="animation: fadeUp 1s 0.15s ease both;">What we <em>offer</em></h2>
 
+    <div class="fees-grid-3-wrap">
     <div class="fees-grid-3">
 
       <div class="fee-card" style="animation: fadeUp 1s 0.3s ease both;">
@@ -1224,6 +1260,7 @@
         </div>
       </div>
 
+    </div>
     </div>
 
     <p class="fee-note">All prices in SGD. WhatsApp us to book a session or ask about package terms.</p>
