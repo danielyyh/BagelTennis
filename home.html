@@ -299,6 +299,18 @@
     box-shadow: 0 12px 40px rgba(0,0,0,0.2);
   }
 
+  .about-card .icon {
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .about-card:hover .icon {
+    transform: scale(1.25) rotate(-6deg);
+  }
+
   .about-card h4 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 20px;
@@ -1152,18 +1164,22 @@
   </div>
   <div class="about-cards reveal-group">
     <div class="about-card">
+      <div class="icon"><i class="fa-solid fa-bullseye"></i></div>
       <h4>Quality Hitting</h4>
       <p>Rally and practice fundamentals with experienced players who match your pace.</p>
     </div>
     <div class="about-card">
+      <div class="icon"><i class="fa-solid fa-trophy"></i></div>
       <h4>Match Play</h4>
       <p>High-intensity competitive sessions to build your game mentality.</p>
     </div>
     <div class="about-card">
+      <div class="icon"><i class="fa-solid fa-calendar-days"></i></div>
       <h4>Flexible Packages</h4>
       <p>Single sessions or multi-session bundles. Built around your schedule.</p>
     </div>
     <div class="about-card">
+      <div class="icon"><i class="fa-solid fa-tag"></i></div>
       <h4>Affordable Rates</h4>
       <p>Premium practice experience without the premium coaching price tag.</p>
     </div>

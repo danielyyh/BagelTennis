@@ -191,6 +191,7 @@
     box-shadow: 0 4px 24px rgba(26,71,49,0.08);
     transition: transform 0.3s, box-shadow 0.3s;
     animation: fadeUp 1s 0.2s ease both;
+    position: relative; cursor: zoom-in;
   }
 
   .sparrer-card:hover {
@@ -199,6 +200,62 @@
   }
 
   .sparrer-photo { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+
+  .view-overlay {
+    position: absolute; inset: 0;
+    background: rgba(15,42,28,0.55);
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
+    color: var(--cream);
+    font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    opacity: 0; transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .sparrer-card:hover .view-overlay { opacity: 1; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(10,20,14,0.92);
+    display: none; align-items: center; justify-content: center;
+    padding: 60px;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox-img {
+    max-width: 90vw; max-height: 88vh;
+    object-fit: contain;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+    animation: lightboxIn 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes lightboxIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .lightbox-close {
+    position: absolute; top: 24px; right: 32px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cream); font-size: 22px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s, transform 0.3s, border-color 0.3s;
+  }
+
+  .lightbox-close:hover {
+    background: rgba(255,255,255,0.16);
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: rotate(90deg);
+  }
+
+  @media (max-width: 600px) {
+    .lightbox { padding: 24px; }
+    .lightbox-close { top: 16px; right: 16px; width: 40px; height: 40px; font-size: 18px; }
+  }
 
   .sparrers-more {
     margin-top: 48px;
@@ -391,42 +448,54 @@
   <div class="sparrers-grid">
     <div class="sparrer-card">
       <img src="images/Sparrers/Claire Sia.png" alt="Claire Sia" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Ethan Tong.png" alt="Ethan Tong" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/James.png" alt="James Tan" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Juan.png" alt="Juan David" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Luke.png" alt="Luke Eng" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Sasha.png" alt="Sasha" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Chris.png" alt="Chris" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Kieron.png" alt="Kieron" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Niyati.png" alt="Niyati" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Rafa.png" alt="Rafa" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Wilbert.png" alt="Wilbert" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
     <div class="sparrer-card">
       <img src="images/Sparrers/Xiangyun.png" alt="Xiangyun" class="sparrer-photo">
+      <div class="view-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to view</div>
     </div>
   </div>
-  <p class="sparrers-more">Don't see your ideal match yet? <a href="/contact">Get in touch</a> and we'll pair you with the right sparrer from our full roster.</p>
+  <p class="sparrers-more"><a href="/contact">Get in touch</a> and we'll pair you with the right sparrer from our full roster.</p>
 </section>
 
 <footer>
@@ -475,6 +544,11 @@
   <i class="fa-brands fa-whatsapp"></i>
 </a>
 
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <img src="" alt="" class="lightbox-img">
+</div>
+
 <script>
   // Scroll reveal
   (function() {
@@ -499,6 +573,37 @@
     const nav = document.querySelector('nav');
     nav.style.boxShadow = window.scrollY > 20 ? '0 4px 20px rgba(0,0,0,0.1)' : 'none';
   });
+
+  // Sparrer photo lightbox
+  (function() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('.lightbox-img');
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+
+    function openLightbox(img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.sparrers-grid .sparrer-photo').forEach(img => {
+      img.addEventListener('click', () => openLightbox(img));
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  })();
 
   const hamburger = document.querySelector('.nav-hamburger');
   const mobileMenu = document.querySelector('.mobile-menu');
